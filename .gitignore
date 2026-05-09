@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pycache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+*.jsonl.tmp
+benchmark-output/
+.DS_Store
+.claude/
+.local/

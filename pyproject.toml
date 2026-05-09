@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "umi-tide"
+version = "0.1.0"
+description = "Outcome-conditioned long-term memory prototype for tool-using agents."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "UMI-TIDE contributors" }]
+
+[project.scripts]
+umi-tide-benchmark = "umi_tide.eval.benchmark:main"
+umi-tide-public-benchmark = "umi_tide.eval.public_benchmark:main"
+umi-tide-oracle-gap = "scripts.oracle_gap_analysis:main"
+
+[tool.setuptools.packages.find]
+include = ["umi_tide*"]

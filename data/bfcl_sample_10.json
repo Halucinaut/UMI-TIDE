@@ -1,0 +1,215 @@
+{
+  "tasks": [
+    {
+      "id": "real_bfcl_weather_1",
+      "prompt": "What's the current weather in New York City?",
+      "tools": [
+        {
+          "name": "get_weather",
+          "description": "Get current weather information for a location",
+          "parameters": {
+            "location": {"type": "string", "description": "City name"},
+            "units": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+          },
+          "required": ["location"],
+          "category": "weather"
+        }
+      ],
+      "expected": [
+        {"function": "get_weather", "parameters": {"location": "New York City"}}
+      ],
+      "category": "simple"
+    },
+    {
+      "id": "real_bfcl_stock_1",
+      "prompt": "Get the stock price for Apple Inc. (AAPL)",
+      "tools": [
+        {
+          "name": "get_stock_price",
+          "description": "Get current stock price for a given symbol",
+          "parameters": {
+            "symbol": {"type": "string", "description": "Stock ticker symbol"},
+            "exchange": {"type": "string", "description": "Exchange name"}
+          },
+          "required": ["symbol"],
+          "category": "finance"
+        }
+      ],
+      "expected": [
+        {"function": "get_stock_price", "parameters": {"symbol": "AAPL"}}
+      ],
+      "category": "simple"
+    },
+    {
+      "id": "real_bfcl_weather_2",
+      "prompt": "Check weather conditions in Tokyo, Japan",
+      "tools": [
+        {
+          "name": "get_weather",
+          "description": "Get weather information for a location",
+          "parameters": {
+            "location": {"type": "string"},
+            "units": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+          },
+          "required": ["location"],
+          "category": "weather"
+        }
+      ],
+      "expected": [
+        {"function": "get_weather", "parameters": {"location": "Tokyo"}}
+      ],
+      "category": "simple"
+    },
+    {
+      "id": "real_bfcl_translate_1",
+      "prompt": "Translate 'Hello, how are you?' to French",
+      "tools": [
+        {
+          "name": "translate_text",
+          "description": "Translate text from one language to another",
+          "parameters": {
+            "text": {"type": "string", "description": "Text to translate"},
+            "source_lang": {"type": "string", "description": "Source language"},
+            "target_lang": {"type": "string", "description": "Target language"}
+          },
+          "required": ["text", "target_lang"],
+          "category": "language"
+        }
+      ],
+      "expected": [
+        {"function": "translate_text", "parameters": {"text": "Hello, how are you?", "target_lang": "French"}}
+      ],
+      "category": "simple"
+    },
+    {
+      "id": "real_bfcl_restaurant_1",
+      "prompt": "Find Italian restaurants in downtown Seattle",
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "description": "Search for restaurants near a location",
+          "parameters": {
+            "location": {"type": "string"},
+            "cuisine": {"type": "string"},
+            "price_range": {"type": "string"}
+          },
+          "required": ["location"],
+          "category": "food"
+        }
+      ],
+      "expected": [
+        {"function": "search_restaurants", "parameters": {"location": "downtown Seattle", "cuisine": "Italian"}}
+      ],
+      "category": "simple"
+    },
+    {
+      "id": "real_bfcl_movie_1",
+      "prompt": "Search for action movies from the 2020s",
+      "tools": [
+        {
+          "name": "search_movies",
+          "description": "Search for movies by title, genre, or year",
+          "parameters": {
+            "query": {"type": "string"},
+            "genre": {"type": "string"},
+            "year": {"type": "integer"}
+          },
+          "required": ["query"],
+          "category": "entertainment"
+        }
+      ],
+      "expected": [
+        {"function": "search_movies", "parameters": {"query": "action", "genre": "action"}}
+      ],
+      "category": "simple"
+    },
+    {
+      "id": "real_bfcl_multistep_1",
+      "prompt": "First check weather in Paris, then find French restaurants there",
+      "tools": [
+        {
+          "name": "get_weather",
+          "description": "Get weather for a location",
+          "parameters": {"location": {"type": "string"}},
+          "required": ["location"],
+          "category": "weather"
+        },
+        {
+          "name": "search_restaurants",
+          "description": "Find restaurants by location and cuisine",
+          "parameters": {"location": {"type": "string"}, "cuisine": {"type": "string"}},
+          "required": ["location"],
+          "category": "food"
+        }
+      ],
+      "expected": [
+        {"function": "get_weather", "parameters": {"location": "Paris"}},
+        {"function": "search_restaurants", "parameters": {"location": "Paris", "cuisine": "French"}}
+      ],
+      "category": "multistep"
+    },
+    {
+      "id": "real_bfcl_news_1",
+      "prompt": "Get latest technology news headlines",
+      "tools": [
+        {
+          "name": "get_news",
+          "description": "Get news articles by topic",
+          "parameters": {
+            "topic": {"type": "string"},
+            "source": {"type": "string"},
+            "limit": {"type": "integer"}
+          },
+          "required": ["topic"],
+          "category": "news"
+        }
+      ],
+      "expected": [
+        {"function": "get_news", "parameters": {"topic": "technology"}}
+      ],
+      "category": "simple"
+    },
+    {
+      "id": "real_bfcl_flight_1",
+      "prompt": "Book a flight from San Francisco to Los Angeles for tomorrow",
+      "tools": [
+        {
+          "name": "book_flight",
+          "description": "Book a flight between cities",
+          "parameters": {
+            "from_city": {"type": "string"},
+            "to_city": {"type": "string"},
+            "date": {"type": "string"}
+          },
+          "required": ["from_city", "to_city", "date"],
+          "category": "travel"
+        }
+      ],
+      "expected": [
+        {"function": "book_flight", "parameters": {"from_city": "San Francisco", "to_city": "Los Angeles", "date": "tomorrow"}}
+      ],
+      "category": "simple"
+    },
+    {
+      "id": "real_bfcl_mortgage_1",
+      "prompt": "Calculate mortgage payment for $500000 loan at 5% interest for 30 years",
+      "tools": [
+        {
+          "name": "calculate_mortgage",
+          "description": "Calculate monthly mortgage payment",
+          "parameters": {
+            "principal": {"type": "number"},
+            "rate": {"type": "number"},
+            "years": {"type": "integer"}
+          },
+          "required": ["principal", "rate", "years"],
+          "category": "finance"
+        }
+      ],
+      "expected": [
+        {"function": "calculate_mortgage", "parameters": {"principal": 500000, "rate": 5, "years": 30}}
+      ],
+      "category": "simple"
+    }
+  ]
+}
